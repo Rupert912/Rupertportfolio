@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Builds | Rupert Burger</title>
+  <meta name="description" content="The software systems I design and build myself: what each one does, how it is built and how it is secured.">
+  <meta name="theme-color" content="#26C7BE">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rupert Burger">
+  <meta property="og:title" content="System Builds | Rupert Burger">
+  <meta property="og:description" content="The software systems I design and build myself: what each one does, how it is built and how it is secured.">
+  <meta property="og:url" content="https://rupertitcyberx.co.za/SystemBuilds.html">
+  <meta property="og:image" content="https://rupertitcyberx.co.za/Rupert%20CV%20pic.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+  <!--
+    ============================================================
+    SYSTEM BUILDS
+    To add a system: copy one block in the SYSTEMS list near the
+    bottom of this file, change the text, and save. The picker,
+    filters and detail view update by themselves.
+    ============================================================
+  -->
+  <style>
+    .sb-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-top: 14px; }
+    .sb-pick { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 10px;
+      padding: 18px; border-radius: 16px; border: 1px solid var(--pg-line); background: var(--pg-card);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .sb-pick:hover { border-color: var(--pg-acc); transform: translateY(-3px); }
+    .sb-pick:focus-visible { outline: 3px solid var(--pg-now); outline-offset: 3px; }
+    .sb-pick[aria-selected="true"] { border: 2px solid var(--pg-acc); box-shadow: 0 8px 26px rgba(0,255,255,.16); }
+    .sb-pick[hidden] { display: none; }
+    .sb-pick-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    body .pg-wrap .sb-pick b { font-size: 18px; line-height: 1.25; }
+    body .pg-wrap .sb-pick small { font-size: 13px; font-weight: 700; color: var(--pg-mut); line-height: 1.45; }
+    .sb-pick .pg-ico { width: 46px; height: 46px; font-size: 22px; }
+
+    .sb-detail { margin-top: 22px; }
+    .sb-detail-head { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+    .sb-detail-head .pg-ico { width: 64px; height: 64px; font-size: 30px; flex: none; }
+    .sb-detail-head > div { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 6px; }
+    body .pg-wrap .sb-detail h2 { font-size: 30px; margin: 0; }
+    .sb-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .sb-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 20px; }
+    .sb-box { border: 1px solid var(--pg-line); border-radius: 14px; padding: 16px 18px; background: var(--pg-chip); }
+    body .pg-wrap .sb-box h3 { font-size: 16px; letter-spacing: .06em; text-transform: uppercase; color: var(--pg-acc); margin-bottom: 10px; }
+    .sb-box ul { margin: 0; padding-left: 20px; }
+    body .pg-wrap .sb-box li { font-size: 15px; font-weight: 700; line-height: 1.6; margin-bottom: 4px; }
+    .sb-progress { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+    .sb-bar { flex: 1; height: 10px; border-radius: 99px; background: var(--pg-chip); border: 1px solid var(--pg-line); overflow: hidden; }
+    .sb-bar i { display: block; height: 100%; background: var(--pg-acc); border-radius: 99px; }
+    .sb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .sb-actions .pg-btn { margin-top: 0; }
+    .sb-note { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--pg-line); }
+    body .pg-wrap .sb-note, body .pg-wrap .sb-note b { font-size: 14px; font-weight: 700; color: var(--pg-mut); line-height: 1.55; }
+    body .pg-wrap .pg-pill.good { color: var(--pg-good); border-color: var(--pg-good); }
+    .pg-btn.pg-btn-off, .pg-btn.pg-btn-off:hover { background: var(--pg-chip); color: var(--pg-mut) !important; border: 1px dashed var(--pg-line); cursor: default; transform: none; box-shadow: none; }
+    @media (prefers-reduced-motion: reduce) { .sb-pick { transition: none; } .sb-pick:hover { transform: none; } }
+  </style>
+</head>
+<body>
+
+<div class="cover-image"></div>
+<div class="cover-image-overlay"></div>
+
+<header>
+  <nav class="navbar" aria-label="Site">
+    <details class="nav-menu">
+      <summary aria-label="Open the page menu"><span class="nav-burger" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></summary>
+      <ul class="nav-panel">
+        <li><a href="index.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>Home</span></a></li>
+        <li><a href="Aboutme.html"><span class="nav-ico" aria-hidden="true">👤</span><span>About</span></a></li>
+        <li><a href="Workexperience.html"><span class="nav-ico" aria-hidden="true">💼</span><span>Experience</span></a></li>
+        <li><a href="Contactme.html"><span class="nav-ico" aria-hidden="true">📞</span><span>Contact</span></a></li>
+        <li><a href="Professional Documents.html"><span class="nav-ico" aria-hidden="true">📁</span><span>Professional Documents</span></a></li>
+        <li><a href="skills.html"><span class="nav-ico" aria-hidden="true">🛠️</span><span>Skills</span></a></li>
+        <li><a href="Projects.html"><span class="nav-ico" aria-hidden="true">🚀</span><span>Projects</span></a></li>
+        <li><a href="SystemBuilds.html"><span class="nav-ico" aria-hidden="true">🧩</span><span>System Builds</span> <span class="nav-new">NEW</span></a></li>
+        <li><a href="Courses.html"><span class="nav-ico" aria-hidden="true">🎓</span><span>Courses</span></a></li>
+        <li><a href="Certificates.html"><span class="nav-ico" aria-hidden="true">🏆</span><span>Certificates</span></a></li>
+        <li><a href="Gallery.html"><span class="nav-ico" aria-hidden="true">🖼️</span><span>Gallery</span></a></li>
+        <li><a href="ITLab.html"><span class="nav-ico" aria-hidden="true">🛡️</span><span>IT Lab</span></a></li>
+        <li><a href="Entertainment.html"><span class="nav-ico" aria-hidden="true">❤️</span><span>Entertainment</span></a></li>
+      </ul>
+    </details>
+    <a class="nav-brand" href="index.html">Rupert Burger</a>
+    <button class="mode-toggle-btn" id="modeBtn">
+      🌙 Dark
+      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+    </button>
+  </nav>
+</header>
+
+<main class="pg-wrap">
+
+  <section class="pg-panel pg-hero">
+    <span class="pg-ico" aria-hidden="true">🧩</span>
+    <div>
+      <p class="pg-kicker">SYSTEM BUILDS</p>
+      <h1>System Builds</h1>
+      <p class="pg-lead">Software systems I design, build and maintain myself, from the first idea to a working tool. Choose a system below to see what it does, how it is built and how it is secured.</p>
+      <div class="pg-stats" id="sbStats"></div>
+    </div>
+  </section>
+
+  <h2 class="pg-group">🗂️ Choose a system</h2>
+  <div class="pg-filters" id="sbFilters" role="group" aria-label="Filter systems"></div>
+  <div class="sb-picker" id="sbPicker" role="tablist" aria-label="Systems"></div>
+
+  <section class="pg-panel sb-detail" id="sbDetail" role="tabpanel" aria-live="polite"></section>
+
+  <section class="pg-panel pg-note">
+    <h2>How these systems are shown</h2>
+    <p>Live demos run in your browser with made-up sample data, so you can click through every screen without touching my working code. Systems I built for an employer are shown as case studies only: no company code, screenshots or data are published. New systems and demos are added here as they are finished.</p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <a href="Contactme.html">Contact</a>·<a href="Professional Documents.html">My CV</a>·<a href="privacy.html">Privacy</a>
+  <p>© Rupert Burger · rupertitcyberx.co.za</p>
+</footer>
+
+<!-- Floating buttons: IT Lab, LinkedIn, WhatsApp (icons are built in, no outside images) -->
+<a href="ITLab.html" class="lab-float" title="My IT Lab" aria-label="My IT Lab"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10"/></svg><span>Lab</span></a>
+<a href="https://www.linkedin.com/in/rupert-burger-16281b212" class="linkedin-float" target="_blank" rel="noopener" title="My LinkedIn profile" aria-label="My LinkedIn profile (opens in a new tab)"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>LinkedIn</span></a>
+<a href="https://wa.me/27815173861" class="whatsapp-float" target="_blank" rel="noopener" title="Chat to me on WhatsApp" aria-label="Chat to me on WhatsApp (opens in a new tab)"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-.9-.8.8a4 4 0 0 1-2.4-2.4l.8-.8-.9-1.9z"/></svg><span>WhatsApp</span></a>
+
+<script>
+/* ============================================================
+   SYSTEMS — one block per system. To add one, copy a block.
+   id:       short name used in the web address (letters and dashes)
+   status:   "Live", "In development" or "Planned"
+   progress: 0 to 100 (shown for systems still being built)
+   demo:     link to a live demo, or "" for "Demo coming soon"
+   link:     optional extra button { text, href }
+   ============================================================ */
+var SYSTEMS = [
+  {
+    id: "rupert-fleet-infrastructure",
+    icon: "🚚",
+    name: "Rupert Fleet Infrastructure (RFI)",
+    type: "Personal project",
+    status: "In development",
+    progress: 25,
+    short: "A complete fleet and infrastructure platform I am building in my own time.",
+    overview: "Rupert Fleet Infrastructure is my own fleet management platform, built from scratch in my free time to grow as a developer and to write JavaScript myself. It uses only my own knowledge of fleet work and no company information. It brings everything a fleet department needs into one system, together with my own fleet policies.",
+    features: [
+      "Main dashboard with the state of the whole fleet",
+      "Fleet operations and vehicle register",
+      "Maintenance and service planning",
+      "Mining and compliance records",
+      "Safety and incident reporting",
+      "Drivers and staff",
+      "Finance and suppliers",
+      "Reports and documents",
+      "Administration and support"
+    ],
+    stack: ["HTML", "CSS", "JavaScript"],
+    security: [
+      "Login with separate roles, so each user sees only what they need",
+      "Input checks on every form",
+      "A change log that records who changed what",
+      "Sample data only in the public demo"
+    ],
+    demo: ""
+  },
+  {
+    id: "fleet-management-system",
+    icon: "🏢",
+    name: "Company Fleet Management System",
+    type: "Company system · case study",
+    status: "Live",
+    progress: 100,
+    short: "The internal fleet system I designed and built as sole developer, in daily use.",
+    overview: "An internal web-based fleet management system I designed and built as the sole developer and administrator at my current employer. It replaces separate Word and Excel workflows with one central platform, used daily over the company network. It started in HTML, CSS and JavaScript and moved to a Node.js and Express back end with a MySQL database.",
+    features: [
+      "Central vehicle and driver register in MySQL",
+      "Service tracking, with a list of vehicles due for a service within a set distance",
+      "Weekly fleet report generated and exported to Word",
+      "Service approvals, fleet reminders and vehicle bookings",
+      "Fleet cost overview and monthly budget",
+      "Change audit log showing who changed what"
+    ],
+    stack: ["Node.js", "Express", "MySQL", "HTML", "CSS", "JavaScript"],
+    security: [
+      "Role-based access for admin, fleet, management and head-of-department users",
+      "Audit log visible only to management and admin roles",
+      "Runs on the company's internal network, not the public internet"
+    ],
+    demo: "",
+    note: "This is an internal company system, so it is shown as a case study only. No company code, screenshots or data are published."
+  },
+  {
+    id: "rupert-it-lab",
+    icon: "🛡️",
+    name: "Rupert IT Lab",
+    type: "Personal project",
+    status: "Live",
+    progress: 100,
+    short: "My learning system for the route from IT support into cybersecurity.",
+    overview: "A private learning system that tracks my route from CompTIA A+ to cybersecurity. It holds my roadmap, practice tests, subnetting and port drills, hands-on labs, IT job log and notes, and it creates the public IT Lab page on this website showing my progress.",
+    features: [
+      "Roadmap for A+, Network+, Security+ and SOC skills",
+      "Practice tests with timed exam mode and a missed-questions pool",
+      "Endless subnetting and port drills",
+      "Hands-on lab tracker with evidence notes",
+      "IT job log and personal knowledge base",
+      "One-click public page for this website"
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Cloud storage"],
+    security: [
+      "Private by default: only I can see or change my data",
+      "The public page leaves out scores, weak topics and notes"
+    ],
+    demo: "",
+    link: { text: "🛡️ See my public IT Lab page", href: "ITLab.html" }
+  },
+  {
+    id: "personal-it-system",
+    icon: "🖥️",
+    name: "Personal IT System",
+    type: "Personal project",
+    status: "Planned",
+    progress: 0,
+    short: "An all-in-one IT helpdesk, IP management and security analysis system.",
+    overview: "A planned all-in-one IT system for my own use: a helpdesk for logging and solving IT jobs, IP address management for my networks, security data analysis, and a library of my own step-by-step documents, all behind a login and in one matching design.",
+    features: [
+      "Helpdesk tickets from report to solution",
+      "IP address management",
+      "Security data analysis",
+      "Login and logout with user accounts",
+      "Library of step-by-step documents"
+    ],
+    stack: ["HTML", "CSS", "JavaScript"],
+    security: [
+      "Login required for every page",
+      "Passwords stored as secure hashes",
+      "Activity logging"
+    ],
+    demo: ""
+  }
+];
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function safe(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pill(status) { var c = status === "Live" ? " good" : status === "In development" ? " now" : ""; return '<span class="pg-pill' + c + '">' + safe(status) + "</span>"; }
+  function count(st) { return SYSTEMS.filter(function (s) { return s.status === st; }).length; }
+
+  $("sbStats").innerHTML =
+    "<div><b>" + SYSTEMS.length + "</b><span>Systems</span></div>" +
+    "<div><b>" + count("Live") + "</b><span>Live</span></div>" +
+    "<div><b>" + count("In development") + "</b><span>In development</span></div>" +
+    "<div><b>" + count("Planned") + "</b><span>Planned</span></div>";
+
+  var filters = ["All", "Live", "In development", "Planned"].filter(function (f) { return f === "All" || count(f); });
+  $("sbFilters").innerHTML = filters.map(function (f, i) {
+    var n = f === "All" ? SYSTEMS.length : count(f);
+    return '<button type="button" class="pg-chip" data-f="' + f + '" aria-pressed="' + (i === 0) + '">' + f + " <small>" + n + "</small></button>";
+  }).join("");
+
+  $("sbPicker").innerHTML = SYSTEMS.map(function (s) {
+    return '<button type="button" class="sb-pick" role="tab" id="pick-' + s.id + '" data-id="' + s.id + '" data-status="' + safe(s.status) + '" aria-selected="false" aria-controls="sbDetail">' +
+      '<span class="sb-pick-top"><span class="pg-ico" aria-hidden="true">' + s.icon + "</span>" + pill(s.status) + "</span>" +
+      "<b>" + safe(s.name) + "</b><small>" + safe(s.short) + "</small></button>";
+  }).join("");
+
+  function show(id, scroll) {
+    var s = SYSTEMS.filter(function (x) { return x.id === id; })[0] || SYSTEMS[0];
+    Array.prototype.forEach.call(document.querySelectorAll(".sb-pick"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-id") === s.id)); });
+    $("sbDetail").setAttribute("aria-labelledby", "pick-" + s.id);
+    var actions = (s.demo ? '<a class="pg-btn" href="' + safe(s.demo) + '" target="_blank" rel="noopener">▶ Open live demo</a>' : '<span class="pg-btn pg-btn-off" aria-disabled="true">▶ Demo coming soon</span>') +
+      (s.link ? '<a class="pg-btn" href="' + safe(s.link.href) + '">' + safe(s.link.text) + "</a>" : "");
+    $("sbDetail").innerHTML =
+      '<div class="sb-detail-head"><span class="pg-ico" aria-hidden="true">' + s.icon + "</span><div>" +
+        '<p class="pg-kicker">' + safe(s.type.toUpperCase()) + "</p><h2>" + safe(s.name) + "</h2>" +
+        '<div class="sb-meta">' + pill(s.status) + "</div></div></div>" +
+      '<p class="pg-lead">' + safe(s.overview) + "</p>" +
+      (s.status !== "Live" ? '<div class="sb-progress"><div class="sb-bar" role="img" aria-label="' + s.progress + '% built"><i style="width:' + s.progress + '%"></i></div><b>' + s.progress + "% built</b></div>" : "") +
+      '<div class="sb-cols">' +
+        '<div class="sb-box"><h3>What it does</h3><ul>' + s.features.map(function (f) { return "<li>" + safe(f) + "</li>"; }).join("") + "</ul></div>" +
+        '<div class="sb-box"><h3>Security</h3><ul>' + s.security.map(function (f) { return "<li>" + safe(f) + "</li>"; }).join("") + "</ul>" +
+          '<h3 style="margin-top:16px">Built with</h3><ul class="pg-skills">' + s.stack.map(function (t) { return "<li>" + safe(t) + "</li>"; }).join("") + "</ul></div>" +
+      "</div>" +
+      (s.note ? '<p class="sb-note">' + safe(s.note) + "</p>" : "") +
+      '<div class="sb-actions">' + actions + "</div>";
+    if (scroll) $("sbDetail").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+
+  $("sbPicker").addEventListener("click", function (e) {
+    var b = e.target.closest(".sb-pick"); if (!b) return;
+    var id = b.getAttribute("data-id");
+    if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);
+    show(id, true);
+  });
+  $("sbFilters").addEventListener("click", function (e) {
+    var c = e.target.closest(".pg-chip"); if (!c) return;
+    var f = c.getAttribute("data-f");
+    Array.prototype.forEach.call(this.querySelectorAll(".pg-chip"), function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+    Array.prototype.forEach.call(document.querySelectorAll(".sb-pick"), function (b) { b.hidden = !(f === "All" || b.getAttribute("data-status") === f); });
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1), true); });
+  show(location.hash.slice(1), false);
+})();
+</script>
+
+<script src="site.js" defer data-visit-log></script>
+<script src="menu.js" defer></script>
+<script src="quick.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Rupert Burger</title>
+  <meta name="description" content="Contact details for Rupert Burger: email, WhatsApp and LinkedIn. Based in Johannesburg, open to relocating.">
+  <meta name="theme-color" content="#26C7BE">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rupert Burger">
+  <meta property="og:title" content="Contact | Rupert Burger">
+  <meta property="og:description" content="Contact details for Rupert Burger: email, WhatsApp and LinkedIn. Based in Johannesburg, open to relocating.">
+  <meta property="og:url" content="https://rupertitcyberx.co.za/Contactme.html">
+  <meta property="og:image" content="https://rupertitcyberx.co.za/Rupert%20CV%20pic.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+<style>
+/* ===== Birthday block (Contact page) ===== */
+.bday{--b1:#FFB74D;--b2:#FF6FA8;--b3:#26C7BE;position:relative;margin:6px 0 30px;padding:22px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(255,183,77,.13),rgba(255,111,168,.10) 45%,rgba(38,199,190,.10));
+  border:1px solid rgba(255,183,77,.55);box-shadow:0 10px 34px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.04);color:#F3F5F8}
+.bday-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.bday-cake{font-size:34px;width:60px;height:60px;flex:none;display:grid;place-items:center;border-radius:16px;
+  background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 6px 18px rgba(255,111,168,.35)}
+.bday .bday-kicker{margin:0;font:700 12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--b1)}
+.bday .bday-title{margin:2px 0 0;font:600 20px/1.3 Arial,sans-serif;color:#F3F5F8}
+.bday-title b{color:var(--b1);font-size:26px}
+#bdNext{font-size:16px;font-weight:400;opacity:.9}
+#bdNext b{font-size:inherit;color:var(--b2)}
+.bday-grid{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:18px}
+.bday-cal,.bday-card{background:rgba(9,13,17,.55);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:14px}
+.bday-cal-top{display:flex;justify-content:space-between;align-items:center;font:700 15px Arial,sans-serif;margin-bottom:10px}
+.bday-pill{font:700 11px Arial,sans-serif;padding:3px 9px;border-radius:99px;background:linear-gradient(90deg,var(--b1),var(--b2));color:#1A1A1A}
+.bday-dow,.bday-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.bday-dow i{font:700 11px Arial,sans-serif;font-style:normal;opacity:.6;padding-bottom:4px}
+.bday-days span{font:13px/32px Arial,sans-serif;border-radius:9px;color:#DCE2EA}
+.bday-days span.we{color:#9AA6B2}
+.bday-days span.today{outline:2px solid var(--b3);outline-offset:-2px;font-weight:700}
+.bday-days span.bd{background:linear-gradient(135deg,var(--b1),var(--b2));color:#1A1A1A;font-weight:800;
+  box-shadow:0 0 0 3px rgba(255,111,168,.25);animation:bdPulse 2.4s ease-in-out infinite}
+@keyframes bdPulse{50%{box-shadow:0 0 0 7px rgba(255,111,168,.08)}}
+.bday-clocks{display:grid;gap:14px}
+.bday .bday-label{margin:0 0 10px;font:700 14px Arial,sans-serif;color:#F3F5F8}
+.bday-units{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bday-units div,.bday-big,.bday-clock{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:12px;
+  background:rgba(255,183,77,.10);border:1px solid rgba(255,183,77,.30)}
+.bday-units b,.bday-big b,.bday-clock b{font:700 30px/1.1 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--b1)}
+.bday-units span,.bday-big span,.bday-clock span{font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin-top:3px}
+.bday-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:12px;overflow:hidden}
+.bday-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--b3),var(--b1),var(--b2));transition:width .6s}
+.bday .bday-note{margin:7px 0 0;font:12px Arial,sans-serif;opacity:.8;color:#DCE2EA}
+.bday-lived-row{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
+.bday-lived .bday-big,.bday-lived .bday-clock{background:rgba(38,199,190,.10);border-color:rgba(38,199,190,.35)}
+.bday-lived .bday-big b,.bday-lived .bday-clock b{color:var(--b3)}
+.bday-clock b{letter-spacing:.04em}
+.bday.is-today{border-color:var(--b2);box-shadow:0 0 0 3px rgba(255,111,168,.25),0 10px 34px rgba(0,0,0,.35)}
+/* light mode */
+body.light-mode .bday{color:#1A1A1A;background:linear-gradient(135deg,#FFF3E0,#FFE4EF 50%,#E0F7F5);border-color:#FFB74D;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+body.light-mode .bday .bday-title,body.light-mode .bday .bday-label{color:#1A1A1A}
+body.light-mode .bday-title b{color:#C66A00}
+body.light-mode #bdNext b{color:#C2185B}
+body.light-mode .bday .bday-kicker{color:#B05E00}
+body.light-mode .bday-cal,body.light-mode .bday-card{background:rgba(255,255,255,.75);border-color:rgba(0,0,0,.10)}
+body.light-mode .bday-days span{color:#1A1A1A}
+body.light-mode .bday-days span.we{color:#6B7280}
+body.light-mode .bday-units b,body.light-mode .bday-big b,body.light-mode .bday-clock b{color:#C66A00}
+body.light-mode .bday-lived .bday-big b,body.light-mode .bday-lived .bday-clock b{color:#0F7F79}
+body.light-mode .bday .bday-note{color:#333}
+body.light-mode .bday-bar{background:rgba(0,0,0,.10)}
+@media (max-width:720px){.bday{padding:16px}.bday-grid{grid-template-columns:1fr}.bday-units b,.bday-big b,.bday-clock b{font-size:24px}.bday-title b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.bday-days span.bd{animation:none}.bday-bar i{transition:none}}
+</style>
+</head>
+
+<body>
+
+<div class="cover-image"></div>
+<div class="cover-image-overlay"></div>
+
+<!-- Header Menu -->
+<header>
+  <nav class="navbar" aria-label="Site">
+    <details class="nav-menu">
+      <summary aria-label="Open the page menu"><span class="nav-burger" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></summary>
+      <ul class="nav-panel">
+        <li><a href="index.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>Home</span></a></li>
+        <li><a href="Aboutme.html"><span class="nav-ico" aria-hidden="true">👤</span><span>About</span></a></li>
+        <li><a href="Workexperience.html"><span class="nav-ico" aria-hidden="true">💼</span><span>Experience</span></a></li>
+        <li><a href="Contactme.html"><span class="nav-ico" aria-hidden="true">📞</span><span>Contact</span></a></li>
+        <li><a href="Professional Documents.html"><span class="nav-ico" aria-hidden="true">📁</span><span>Professional Documents</span></a></li>
+        <li><a href="skills.html"><span class="nav-ico" aria-hidden="true">🛠️</span><span>Skills</span></a></li>
+        <li><a href="Projects.html"><span class="nav-ico" aria-hidden="true">🚀</span><span>Projects</span></a></li>
+        <li><a href="SystemBuilds.html"><span class="nav-ico" aria-hidden="true">🧩</span><span>System Builds</span> <span class="nav-new">NEW</span></a></li>
+        <li><a href="Courses.html"><span class="nav-ico" aria-hidden="true">🎓</span><span>Courses</span></a></li>
+        <li><a href="Certificates.html"><span class="nav-ico" aria-hidden="true">🏆</span><span>Certificates</span></a></li>
+        <li><a href="Gallery.html"><span class="nav-ico" aria-hidden="true">🖼️</span><span>Gallery</span></a></li>
+        <li><a href="ITLab.html"><span class="nav-ico" aria-hidden="true">🛡️</span><span>IT Lab</span></a></li>
+        <li><a href="Entertainment.html"><span class="nav-ico" aria-hidden="true">❤️</span><span>Entertainment</span></a></li>
+      </ul>
+    </details>
+    <a class="nav-brand" href="index.html">Rupert Burger</a>
+    <button class="mode-toggle-btn" id="modeBtn">
+      🌙 Dark
+      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+    </button>
+  </nav>
+</header>
+
+<main class="pg-wrap">
+  <section class="pg-panel pg-hero">
+    <span class="pg-ico" aria-hidden="true">📇</span>
+    <div>
+      <p class="pg-kicker">CONTACT</p>
+      <h1>My Personal Details</h1>
+      <div class="pg-actions">
+        <a class="pg-btn" href="mailto:burgerrupert@gmail.com">✉️ Email me</a>
+        <a class="pg-btn" href="https://wa.me/27815173861" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="pg-btn" href="https://www.linkedin.com/in/rupert-burger-16281b212" target="_blank" rel="noopener">🔗 LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="pg-group">📬 Get in touch</h2>
+  <div class="pg-facts">
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">🙋</span><div><span class="pg-fact-label">Name</span><span class="pg-fact-value">Rupert Burger</span></div></div>
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">📞</span><div><span class="pg-fact-label">Number</span><span class="pg-fact-value">+27 81 517 3861</span></div></div>
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">✉️</span><div><span class="pg-fact-label">Email</span><span class="pg-fact-value"><a href="mailto:burgerrupert@gmail.com">burgerrupert@gmail.com</a></span></div></div>
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">🔗</span><div><span class="pg-fact-label">LinkedIn</span><span class="pg-fact-value"><a href="https://www.linkedin.com/in/rupert-burger-16281b212" target="_blank">View LinkedIn Profile</a></span></div></div>
+  </div>
+
+  <h2 class="pg-group">💼 Work &amp; profession</h2>
+  <div class="pg-facts">
+    <div class="pg-fact wide"><span class="pg-ico" aria-hidden="true">💼</span><div><span class="pg-fact-label">Employment Status</span><span class="pg-fact-value">Employed full time from 11 May 2026 at African Analytics and Advisory (AAA) / Sithanda GeoScience (SG) - Still work weekends at Orama Part time.</span></div></div>
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">💻</span><div><span class="pg-fact-label">Professional Title 1 – IT</span><span class="pg-fact-value">Junior IT Technician / Junior Intern Technician / Junior Support/Helpdesk</span></div></div>
+    <div class="pg-fact wide"><span class="pg-ico" aria-hidden="true">🌐</span><div><span class="pg-fact-label">Professional Title 2 – IT</span><span class="pg-fact-value">Full Stack Web Developer – HTML & CSS basics / Learning this course on Udemy:
+    <a href="https://www.udemy.com/share/101qYw3@FWejslSaE4l9eFHvb4-kM2pyTDtoQ6eoMpL19QormtbRcoKpRE9MDtGvUgkWLL7Elw==/" target="_blank">The Complete Full-Stack Web Development Bootcamp</a>
+    & <a href="https://www.w3schools.com" target="_blank">W3Schools</a></span></div></div>
+  </div>
+
+  <h2 class="pg-group">🌍 Personal &amp; relocation</h2>
+  <div class="pg-facts">
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">🇿🇦</span><div><span class="pg-fact-label">Nationality</span><span class="pg-fact-value">South African</span></div></div>
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">🗣️</span><div><span class="pg-fact-label">Languages</span><span class="pg-fact-value">English (Intermediate), Afrikaans (Fluent)</span></div></div>
+    <div class="pg-fact wide"><span class="pg-ico" aria-hidden="true">⏱️</span><div><span class="pg-fact-label">Availability</span><span class="pg-fact-value">Employed full time and part time · open to better opportunities (notice period applies)</span></div></div>
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">🌍</span><div><span class="pg-fact-label">Work Permit / Visa Status</span><span class="pg-fact-value">Open to relocation</span></div></div>
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">🛂</span><div><span class="pg-fact-label">Passport</span><span class="pg-fact-value">Yes (expires 2029)</span></div></div>
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">📍</span><div><span class="pg-fact-label">Location</span><span class="pg-fact-value">Gauteng, South Africa</span></div></div>
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">💑</span><div><span class="pg-fact-label">Relationship Status</span><span class="pg-fact-value">In a relationship</span></div></div>
+    <div class="pg-fact wide"><span class="pg-ico" aria-hidden="true">❤️</span><div><span class="pg-fact-label">Why I also apply in the Eastern Cape</span><span class="pg-fact-value">My girlfriend lives in Port Elizabeth (Gqeberha), in the Eastern Cape. I love her and I fully support her, and building our future together is important to me. That is why I also apply for positions in Port Elizabeth and the wider Eastern Cape, alongside Gauteng.</span></div></div>
+    <div class="pg-fact"><span class="pg-ico" aria-hidden="true">🚗</span><div><span class="pg-fact-label">License</span><span class="pg-fact-value">Code B</span></div></div>
+    <div class="pg-fact wide"><span class="pg-ico" aria-hidden="true">🚌</span><div><span class="pg-fact-label">Transport JHB (Gauteng)</span><span class="pg-fact-value">Yes – Not my own reliable vehicle but I can get to work with transport I use daily.</span></div></div>
+    <div class="pg-fact wide"><span class="pg-ico" aria-hidden="true">🧭</span><div><span class="pg-fact-label">Transport anywhere else</span><span class="pg-fact-value">Unfortunately at this stage NO but I can get to work with no excuses.</span></div></div>
+  </div>
+
+  <!-- ===== BIRTHDAY BLOCK =====
+       Everything for this block (look + clock) is inside this page.
+       Age, calendar and both clocks update by themselves, using South African time. -->
+  <h2 class="pg-group">🎂 Birthday</h2>
+  <section class="bday" id="bday" aria-label="Birthday countdown and time lived">
+    <div class="bday-head">
+      <div class="bday-cake" aria-hidden="true">🎂</div>
+      <div>
+        <p class="bday-kicker">Born 6 January 1997</p>
+        <p class="bday-title">I am <b id="bdAge">29</b> <span id="bdNext">· turning <b>30</b> on 6 January 2027</span></p>
+      </div>
+    </div>
+
+    <div class="bday-grid">
+      <div class="bday-cal" aria-label="Calendar">
+        <div class="bday-cal-top"><span id="bdMonth">January 2027</span><span class="bday-pill">My birthday</span></div>
+        <div class="bday-dow" aria-hidden="true"><i>Mo</i><i>Tu</i><i>We</i><i>Th</i><i>Fr</i><i>Sa</i><i>Su</i></div>
+        <div class="bday-days" id="bdDays"></div>
+      </div>
+
+      <div class="bday-clocks">
+        <div class="bday-card bday-count">
+          <p class="bday-label">⏳ <span id="bdCountLabel">Countdown to my birthday</span></p>
+          <div class="bday-units" role="timer" aria-live="off">
+            <div><b id="cdD">--</b><span>days</span></div>
+            <div><b id="cdH">--</b><span>hours</span></div>
+            <div><b id="cdM">--</b><span>min</span></div>
+            <div><b id="cdS">--</b><span>sec</span></div>
+          </div>
+          <div class="bday-bar" aria-hidden="true"><i id="bdBar"></i></div>
+          <p class="bday-note" id="bdBarNote">&nbsp;</p>
+        </div>
+
+        <div class="bday-card bday-lived">
+          <p class="bday-label">💓 Time I have lived since 6 January 1997</p>
+          <div class="bday-lived-row" role="timer" aria-live="off">
+            <div class="bday-big"><b id="lvD">--</b><span>days</span></div>
+            <div class="bday-clock"><b id="lvT">--:--:--</b><span>24-hour clock</span></div>
+          </div>
+          <p class="bday-note" id="lvNote">&nbsp;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <a href="Contactme.html">Contact</a>·<a href="Professional Documents.html">My CV</a>·<a href="privacy.html">Privacy</a>
+  <p>© Rupert Burger · rupertitcyberx.co.za</p>
+</footer>
+
+<!-- Floating buttons: IT Lab, LinkedIn, WhatsApp (icons are built in, no outside images) -->
+<a href="ITLab.html" class="lab-float" title="My IT Lab" aria-label="My IT Lab"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10"/></svg><span>Lab</span></a>
+<a href="https://www.linkedin.com/in/rupert-burger-16281b212" class="linkedin-float" target="_blank" rel="noopener" title="My LinkedIn profile" aria-label="My LinkedIn profile (opens in a new tab)"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>LinkedIn</span></a>
+<a href="https://wa.me/27815173861" class="whatsapp-float" target="_blank" rel="noopener" title="Chat to me on WhatsApp" aria-label="Chat to me on WhatsApp (opens in a new tab)"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-.9-.8.8a4 4 0 0 1-2.4-2.4l.8-.8-.9-1.9z"/></svg><span>WhatsApp</span></a>
+
+<script>
+/* Birthday block: age, calendar, countdown and time lived.
+   Uses South African time (UTC+2, no daylight saving) so it is the same for every visitor.
+   Nothing to change each year: the age turns 30 by itself on 6 January 2027, and so on. */
+(function () {
+  var BY = 1997, BM = 0, BD = 6, OFF = 2 * 3600000, DAY = 86400000;   // 6 January 1997, UTC+2
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function at(y, m, d) { return Date.UTC(y, m, d) - OFF; }            // midnight SA time, as a real moment
+  function sa(t) { return new Date(t + OFF); }                         // read with getUTC... = SA clock
+  function two(n) { return String(n).padStart(2, "0"); }
+  function ord(n) { var t = n % 100, e = n % 10; return n + ((t > 10 && t < 14) ? "th" : e === 1 ? "st" : e === 2 ? "nd" : e === 3 ? "rd" : "th"); }
+  function $(id) { return document.getElementById(id); }
+  var box = $("bday"); if (!box) return;
+  var born = at(BY, BM, BD), lastCal = "";
+
+  function ageAt(now) {
+    var d = sa(now), a = d.getUTCFullYear() - BY;
+    if (d.getUTCMonth() < BM || (d.getUTCMonth() === BM && d.getUTCDate() < BD)) a--;
+    return a;
+  }
+
+  function calendar(y, todayY, todayM, todayD) {
+    var key = y + "-" + todayY + todayM + todayD; if (key === lastCal) return; lastCal = key;
+    $("bdMonth").textContent = MONTHS[BM] + " " + y;
+    var first = (new Date(Date.UTC(y, BM, 1)).getUTCDay() + 6) % 7;    // Monday first
+    var len = new Date(Date.UTC(y, BM + 1, 0)).getUTCDate(), html = "";
+    for (var i = 0; i < first; i++) html += "<span></span>";
+    for (var d = 1; d <= len; d++) {
+      var c = [], col = (first + d - 1) % 7;
+      if (col > 4) c.push("we");
+      if (d === BD) c.push("bd");
+      if (y === todayY && todayM === BM && d === todayD) c.push("today");
+      html += "<span" + (c.length ? ' class="' + c.join(" ") + '"' : "") +
+        (d === BD ? ' title="My birthday" aria-label="' + d + ' January, my birthday"' : "") + ">" + d + "</span>";
+    }
+    $("bdDays").innerHTML = html;
+  }
+
+  function tick() {
+    var now = Date.now(), d = sa(now), y = d.getUTCFullYear(), m = d.getUTCMonth(), day = d.getUTCDate();
+    var age = ageAt(now), isToday = m === BM && day === BD;
+    // next birthday (if it is today, count to next year's)
+    var ny = (m < BM || (m === BM && day < BD)) ? y : y + 1;
+    var next = at(ny, BM, BD), prev = at(ny - 1, BM, BD);
+
+    $("bdAge").textContent = age;
+    document.querySelectorAll("[data-age]").forEach(function (el) { el.textContent = age; });
+    $("bdNext").innerHTML = isToday
+      ? "· 🎉 it is my birthday today!"
+      : "· turning <b>" + (age + 1) + "</b> on " + BD + " " + MONTHS[BM] + " " + ny;
+    box.classList.toggle("is-today", isToday);
+    $("bdCountLabel").textContent = isToday ? "🎉 Happy birthday to me! Next one in" : "Countdown to my " + ord(age + 1) + " birthday";
+
+    var left = next - now;
+    $("cdD").textContent = Math.floor(left / DAY);
+    $("cdH").textContent = two(Math.floor(left % DAY / 3600000));
+    $("cdM").textContent = two(Math.floor(left % 3600000 / 60000));
+    $("cdS").textContent = two(Math.floor(left % 60000 / 1000));
+    var pct = (now - prev) / (next - prev) * 100;
+    $("bdBar").style.width = pct.toFixed(2) + "%";
+    $("bdBarNote").textContent = pct.toFixed(1) + "% of the way from my " + ord(age) + " to my " + ord(age + 1) + " birthday";
+
+    var lived = now - born;
+    $("lvD").textContent = Math.floor(lived / DAY).toLocaleString("en-ZA");
+    $("lvT").textContent = two(d.getUTCHours()) + ":" + two(d.getUTCMinutes()) + ":" + two(d.getUTCSeconds());
+    var weeks = Math.floor(lived / (7 * DAY)), hours = Math.floor(lived / 3600000);
+    $("lvNote").textContent = "That is " + weeks.toLocaleString("en-ZA") + " weeks, or " + hours.toLocaleString("en-ZA") + " hours, of life so far.";
+
+    calendar(isToday ? y : ny, y, m, day);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+<script src="site.js" defer data-visit-log></script>
+<script src="menu.js" defer></script>
+<script src="quick.js" defer></script>
+</body>
+</html>
