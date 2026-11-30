@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses | Rupert Burger</title>
+  <meta name="description" content="Every course I have finished, am working through, or plan to take: CompTIA, web development, Windows Server and more.">
+  <meta name="theme-color" content="#26C7BE">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rupert Burger">
+  <meta property="og:title" content="Courses | Rupert Burger">
+  <meta property="og:description" content="Every course I have finished, am working through, or plan to take: CompTIA, web development, Windows Server and more.">
+  <meta property="og:url" content="https://rupertitcyberx.co.za/Courses.html">
+  <meta property="og:image" content="https://rupertitcyberx.co.za/Rupert%20CV%20pic.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cover-image"></div>
+<div class="cover-image-overlay"></div>
+
+<!-- Header Menu -->
+<header>
+  <nav class="navbar" aria-label="Site">
+    <details class="nav-menu">
+      <summary aria-label="Open the page menu"><span class="nav-burger" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></summary>
+      <ul class="nav-panel">
+        <li><a href="index.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>Home</span></a></li>
+        <li><a href="Aboutme.html"><span class="nav-ico" aria-hidden="true">👤</span><span>About</span></a></li>
+        <li><a href="Workexperience.html"><span class="nav-ico" aria-hidden="true">💼</span><span>Experience</span></a></li>
+        <li><a href="Contactme.html"><span class="nav-ico" aria-hidden="true">📞</span><span>Contact</span></a></li>
+        <li><a href="Professional Documents.html"><span class="nav-ico" aria-hidden="true">📁</span><span>Professional Documents</span></a></li>
+        <li><a href="skills.html"><span class="nav-ico" aria-hidden="true">🛠️</span><span>Skills</span></a></li>
+        <li><a href="Projects.html"><span class="nav-ico" aria-hidden="true">🚀</span><span>Projects</span></a></li>
+        <li><a href="SystemBuilds.html"><span class="nav-ico" aria-hidden="true">🧩</span><span>System Builds</span> <span class="nav-new">NEW</span></a></li>
+        <li><a href="Courses.html"><span class="nav-ico" aria-hidden="true">🎓</span><span>Courses</span></a></li>
+        <li><a href="Certificates.html"><span class="nav-ico" aria-hidden="true">🏆</span><span>Certificates</span></a></li>
+        <li><a href="Gallery.html"><span class="nav-ico" aria-hidden="true">🖼️</span><span>Gallery</span></a></li>
+        <li><a href="ITLab.html"><span class="nav-ico" aria-hidden="true">🛡️</span><span>IT Lab</span></a></li>
+        <li><a href="Entertainment.html"><span class="nav-ico" aria-hidden="true">❤️</span><span>Entertainment</span></a></li>
+      </ul>
+    </details>
+    <a class="nav-brand" href="index.html">Rupert Burger</a>
+    <button class="mode-toggle-btn" id="modeBtn">
+      🌙 Dark
+      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+    </button>
+  </nav>
+</header>
+
+<main class="pg-wrap">
+  <section class="pg-panel pg-hero">
+    <span class="pg-ico" aria-hidden="true">🎓</span>
+    <div>
+      <p class="pg-kicker">COURSES</p>
+      <h1>Courses</h1>
+      <p class="pg-lead">📘 These are the courses I’ve taken to build my IT knowledge, improve my skills, and prepare for the next stage of my professional journey.</p>
+      <div class="course-stats"><span><b>7</b>finished</span><span><b>5</b>in progress</span><span><b>7</b>planned</span></div>
+    </div>
+  </section>
+
+  <h2 class="pg-group">📚 All my courses</h2>
+  <div class="pg-filters" id="pgFilters" role="group" aria-label="Filter courses">
+    <button type="button" class="pg-chip" data-filter="all" aria-pressed="true">All <small>22</small></button>
+    <button type="button" class="pg-chip" data-filter="done" aria-pressed="false">Finished <small>7</small></button>
+    <button type="button" class="pg-chip" data-filter="now" aria-pressed="false">In progress <small>5</small></button>
+    <button type="button" class="pg-chip" data-filter="todo" aria-pressed="false">Not started <small>7</small></button>
+    <button type="button" class="pg-chip" data-filter="wish" aria-pressed="false">Wishlist <small>3</small></button>
+  </div>
+
+  <!-- COURSES: one card per course. To add one, copy a card and set data-cat to
+       done (Finished), now (In progress), todo (Not started) or wish (Wishlist),
+       then change the pill text and update the numbers on the filter buttons. -->
+  <section class="pg-grid" id="pgGrid">
+      <article class="pg-item" data-cat="done">
+        <div class="course-top"><span class="pg-tag">YouTube · CompTIA</span><span class="pg-pill done">Finished</span></div>
+        <h3>Professor Messer CompTIA A+ (1100 series) Core 1</h3>
+        <a class="pg-btn" href="https://www.youtube.com/playlist?list=PLG49S3nxzAnnOmvg5UGVenB_qQgsh01uC" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="done">
+        <div class="course-top"><span class="pg-tag">YouTube · CompTIA</span><span class="pg-pill done">Finished</span></div>
+        <h3>Professor Messer CompTIA A+ (1100 series) Core 2</h3>
+        <a class="pg-btn" href="https://www.youtube.com/playlist?list=PLG49S3nxzAnna96gzhJrzkii4hH_mgW4b" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="done">
+        <div class="course-top"><span class="pg-tag">Udemy · CompTIA</span><span class="pg-pill done">Finished</span></div>
+        <h3>6 CompTIA A+ (220-1101) Core 1 Practice Exams – 2025 Edition</h3>
+        <p>Expired exam series</p>
+        <a class="pg-btn" href="https://www.udemy.com/course/comptia-aplus-220-1101-core-1-practice-exams/learn/quiz/6023954/results?expanded=1542789047#overview" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="done">
+        <div class="course-top"><span class="pg-tag">Udemy · CompTIA</span><span class="pg-pill done">Finished</span></div>
+        <h3>CompTIA A+ (220-1102) Core 2 Practice Exams</h3>
+        <p>Expired exam series</p>
+        <a class="pg-btn" href="https://www.udemy.com/course/draft/4476964/learn/quiz/5429186#overview" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="done">
+        <div class="course-top"><span class="pg-tag">Udemy · CompTIA</span><span class="pg-pill done">Finished</span></div>
+        <h3>CompTIA A+ 220-1201 / 220-1202 Prep Lab</h3>
+        <p>Expired exam series</p>
+        <a class="pg-btn" href="https://www.udemy.com/course/comptia-a-comptia-a-220-1101-comptia-a-220-1102-prep-lab/learn/lecture/41683472?start=0#overview" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="done">
+        <div class="course-top"><span class="pg-tag">Udemy · CompTIA</span><span class="pg-pill done">Finished</span></div>
+        <h3>CompTIA A+ (220-1202) Core 2 Complete Practice Exams 2025</h3>
+        <p>Expired exam series</p>
+        <a class="pg-btn" href="https://www.udemy.com/course/comptia-a-220-1102-core-2-complete-practice-exam/learn/quiz/6447877#overview" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="done">
+        <div class="course-top"><span class="pg-tag">Udemy · Career</span><span class="pg-pill done">Finished</span></div>
+        <h3>How to Work and Live Onboard a Cruise Ship</h3>
+        <a class="pg-btn" href="https://www.udemy.com/course/how-to-work-and-live-onboard-a-cruise-ship/?couponCode=CP251129CMG1" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="now">
+        <div class="course-top"><span class="pg-tag">YouTube · CompTIA</span><span class="pg-pill now">In progress</span></div>
+        <h3>Professor Messer CompTIA Network+ (N10-009)</h3>
+        <p>For my Network+ exam (target mid 2027)</p>
+        <a class="pg-btn" href="https://www.youtube.com/playlist?list=PLG49S3nxzAnl_tQe3kvnmeMid0mjF8Le8" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="now">
+        <div class="course-top"><span class="pg-tag">Udemy · CompTIA</span><span class="pg-pill now">In progress</span></div>
+        <h3>CompTIA Network+ (N10-009) Full Course &amp; Practice Exam – Jason Dion</h3>
+        <p>For my Network+ exam (target mid 2027)</p>
+        <a class="pg-btn" href="https://www.udemy.com/share/10brF73@HszFqOkHCTbvStm7XJe4E-tlDfr388_B2sjFzbhX_9xnAl3oMev8memtbo7Uqa9W4g==/" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="now">
+        <div class="course-top"><span class="pg-tag">Udemy · Windows Server</span><span class="pg-pill now">In progress</span></div>
+        <h3>Active Directory and Windows Server 90+ Hours with Labs</h3>
+        <a class="pg-btn" href="https://www.udemy.com/share/102aau3@5uMUJXPD9g1GeOPqNB2sXVOOksxY7HSoC8MLCX13eFOc5AkjG_US0xi9gTfiBewyOw==/" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="now">
+        <div class="course-top"><span class="pg-tag">Udemy · Windows Server</span><span class="pg-pill now">In progress</span></div>
+        <h3>Active Directory on Windows Server</h3>
+        <a class="pg-btn" href="https://www.udemy.com/share/101YnO3@XTbBywh7PBr2P8tCwrzFbi9KASMP01SMADy7zhtKUDGAwnk77o17HG1kn5YLw1wBgg==/" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="now">
+        <div class="course-top"><span class="pg-tag">Udemy · Web development</span><span class="pg-pill now">In progress</span></div>
+        <h3>The Complete Full-Stack Web Development Bootcamp</h3>
+        <a class="pg-btn" href="https://www.udemy.com/course/the-complete-web-development-bootcamp" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="todo">
+        <div class="course-top"><span class="pg-tag">Udemy · CompTIA</span><span class="pg-pill todo">Not started</span></div>
+        <h3>CompTIA Network+ (N10-009) 6 Practice Exams – Set 1 (Jason Dion)</h3>
+        <p>Planned for my final Network+ revision</p>
+        <a class="pg-btn" href="https://www.udemy.com/share/10bp7R3@jrb_w3ArsoKa4Y58u7OXn7aoyHEwzLBz2PlKTNA9EnhkUjbdMYcs86Cz1crK6-nRjA==/" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="todo">
+        <div class="course-top"><span class="pg-tag">Udemy · CompTIA</span><span class="pg-pill todo">Not started</span></div>
+        <h3>CompTIA Network+ (N10-009) 6 Practice Exams – Set 2 (Jason Dion)</h3>
+        <p>Planned for my final Network+ revision</p>
+        <a class="pg-btn" href="https://www.udemy.com/share/10bhDk3@LUA1UOL70bnUm4ZRkQ3-xW4N7v9qZMijIGsawnx_BmvaIIDv_YvmMRORlSisdx3eHQ==/" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="todo">
+        <div class="course-top"><span class="pg-tag">YouTube · CompTIA</span><span class="pg-pill todo">Not started</span></div>
+        <h3>Professor Messer CompTIA Security+ (SY0-701)</h3>
+        <p>After Network+; I will switch to the newest series when it is released</p>
+        <a class="pg-btn" href="https://www.youtube.com/playlist?list=PLG49S3nxzAnl4QDVqK-hOnoqcSKEIDDuv" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="todo">
+        <div class="course-top"><span class="pg-tag">Udemy · Programming</span><span class="pg-pill todo">Not started</span></div>
+        <h3>100 Days of Code: The Complete Python Pro Bootcamp</h3>
+        <a class="pg-btn" href="https://www.udemy.com/course/100-days-of-code" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="todo">
+        <div class="course-top"><span class="pg-tag">Udemy · Office</span><span class="pg-pill todo">Not started</span></div>
+        <h3>Ultimate Microsoft Office: Excel, Word, PowerPoint &amp; Access</h3>
+        <a class="pg-btn" href="https://www.udemy.com/share/102zWA3@dV24DoOwXSmyEd8ekv0eyfNIdzstGPatizxghJSQpP3Oyi1wnL6thClmiR7dAB0sAA==/" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="todo">
+        <div class="course-top"><span class="pg-tag">Udemy · Communication</span><span class="pg-pill todo">Not started</span></div>
+        <h3>Complete English Course: Master English Beginner to Advanced</h3>
+        <a class="pg-btn" href="https://www.udemy.com/share/105w2a3@4DOBRF0VJlNt3Cw9J-gSZSJuvcWg0llvKCtkOrqyz_eJDlih-RwNkSDhrpX181GzdA==/" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="todo">
+        <div class="course-top"><span class="pg-tag">Udemy · Marketing</span><span class="pg-pill todo">Not started</span></div>
+        <h3>The Complete Digital Marketing Guide – 27 Courses in 1</h3>
+        <a class="pg-btn" href="https://www.udemy.com/share/1013fu3@VSHK7z2OZYxAU-bSZOW63-QiMlvuYkW1mKLsLlRrfPCcx8FuKyw0FToEPRsQi8J0Cw==/" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="wish">
+        <div class="course-top"><span class="pg-tag">Udemy · Maritime</span><span class="pg-pill wish">Wishlist</span></div>
+        <h3>Maritime English for Seafarers</h3>
+        <a class="pg-btn" href="https://www.udemy.com/course/maritime-english/?srsltid=AfmBOooV2Oje-j1mqA-I0FhTaGH3IPNIaPJmJpTznPlBRVvTY1ucihYm&amp;utm_source=chatgpt.com&amp;couponCode=CP251129CMG1" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="wish">
+        <div class="course-top"><span class="pg-tag">Udemy · Maritime</span><span class="pg-pill wish">Wishlist</span></div>
+        <h3>Survival at Sea – Maritime Experience Basics for Seafarers</h3>
+        <a class="pg-btn" href="https://www.udemy.com/course/safety-courses-for-seafarers/?srsltid=AfmBOorMIkHtZBJBshpqS7Poq4gBk1UpsiaOYU_Wj5dS2PrDpVpleTU9&amp;utm_source=chatgpt.com&amp;couponCode=CP251129CMG1" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+      <article class="pg-item" data-cat="wish">
+        <div class="course-top"><span class="pg-tag">Udemy · Maritime</span><span class="pg-pill wish">Wishlist</span></div>
+        <h3>Maritime and Shipping Management</h3>
+        <a class="pg-btn" href="https://www.udemy.com/course/maritime-and-shipping-management/?couponCode=CP251129CMG1" target="_blank" rel="noopener">🔗 View course</a>
+      </article>
+  </section>
+
+  <h2 class="pg-group">🪟 Microsoft Learn</h2>
+  <div class="pg-docs">
+    <a class="pg-doc" href="https://learn.microsoft.com/en-us/users/rupertburger-8843" target="_blank" rel="noopener"><span class="pg-ico" aria-hidden="true">🪟</span><span class="pg-doc-text">My Microsoft Learn profile</span><span class="pg-doc-tag">PROFILE ↗</span></a>
+  </div>
+  <p class="pg-lead" style="margin-top:10px">I complete free Microsoft courses from time to time and share every certificate on my LinkedIn profile. As the number grows, keeping them there stops this website from becoming overloaded while still letting anyone see my progress.</p>
+
+  <h2 class="pg-group">🔐 Cybersecurity training platforms</h2>
+  <div class="pg-docs">
+    <a class="pg-doc" href="https://tryhackme.com/p/burgerrupert" target="_blank" rel="noopener"><span class="pg-ico" aria-hidden="true">🛡️</span><span class="pg-doc-text">TryHackMe – Rupert Burger profile</span><span class="pg-doc-tag">PROFILE ↗</span></a>
+    <a class="pg-doc" href="https://account.hackthebox.com/dashboard" target="_blank" rel="noopener"><span class="pg-ico" aria-hidden="true">🧩</span><span class="pg-doc-text">Hack The Box – Rupert Burger profile</span><span class="pg-doc-tag">PROFILE ↗</span></a>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <a href="Contactme.html">Contact</a>·<a href="Professional Documents.html">My CV</a>·<a href="privacy.html">Privacy</a>
+  <p>© Rupert Burger · rupertitcyberx.co.za</p>
+</footer>
+
+<!-- Floating buttons: IT Lab, LinkedIn, WhatsApp (icons are built in, no outside images) -->
+<a href="ITLab.html" class="lab-float" title="My IT Lab" aria-label="My IT Lab"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10"/></svg><span>Lab</span></a>
+<a href="https://www.linkedin.com/in/rupert-burger-16281b212" class="linkedin-float" target="_blank" rel="noopener" title="My LinkedIn profile" aria-label="My LinkedIn profile (opens in a new tab)"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>LinkedIn</span></a>
+<a href="https://wa.me/27815173861" class="whatsapp-float" target="_blank" rel="noopener" title="Chat to me on WhatsApp" aria-label="Chat to me on WhatsApp (opens in a new tab)"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-.9-.8.8a4 4 0 0 1-2.4-2.4l.8-.8-.9-1.9z"/></svg><span>WhatsApp</span></a>
+
+<script src="site.js" defer data-visit-log></script>
+<script src="menu.js" defer></script>
+<script src="quick.js" defer></script>
+</body>
+</html>
