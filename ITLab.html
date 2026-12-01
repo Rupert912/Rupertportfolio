@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Lab | Rupert Burger</title>
+  <meta name="description" content="My IT learning lab: my route into cybersecurity, what I am working on now, and my projects.">
+  <meta name="theme-color" content="#26C7BE">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rupert Burger">
+  <meta property="og:title" content="IT Lab | Rupert Burger">
+  <meta property="og:description" content="My IT learning lab: my route into cybersecurity, what I am working on now, and my projects.">
+  <meta property="og:url" content="https://rupertitcyberx.co.za/ITLab.html">
+  <meta property="og:image" content="https://rupertitcyberx.co.za/Rupert%20CV%20pic.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+  <!--
+    ============================================================
+    IT LAB PAGE — made by the Rupert IT Lab ("Public page" > Download)
+    To update: download a fresh copy from the lab and replace this file.
+    Only the public parts of the lab are in here: no test scores,
+    no weak topics, no notes.
+    ============================================================
+  -->
+  <style>
+    body { --lab-ink:#E6EAF0; --lab-mut:#b4c0cc; --lab-card:rgba(9,13,17,.66); --lab-line:rgba(0,255,255,.25); --lab-acc:#26C7BE; --lab-good:#57e0a0; --lab-now:#FFB74D; }
+    body.light-mode { --lab-ink:#1A1A1A; --lab-mut:#3d4650; --lab-card:rgba(255,255,255,.78); --lab-line:rgba(0,0,0,.2); --lab-acc:#0c7f79; --lab-good:#12754a; --lab-now:#a35a00; }
+    .lab-wrap { max-width:1100px; margin:0 auto; padding:0 20px 120px; font-family:'Courier New',monospace; color:var(--lab-ink); }
+    .lab-wrap * { box-sizing:border-box; }
+    .lab-wrap p, .lab-wrap li, .lab-wrap h1, .lab-wrap h2, .lab-wrap h3 { color:var(--lab-ink); margin:0; }
+    .lab-card { background:var(--lab-card); border:1px solid var(--lab-line); border-radius:16px; padding:22px 26px; margin:18px 0; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+    .lab-wrap h1 { font-size:44px; font-weight:700; line-height:1.1; }
+    .lab-wrap h2 { font-size:26px; font-weight:700; margin-bottom:14px; }
+    .lab-wrap h3 { font-size:19px; font-weight:700; }
+    .lab-lead { font-size:19px; font-weight:700; margin-top:10px !important; max-width:70ch; }
+    .lab-mut { color:var(--lab-mut) !important; font-size:15px; font-weight:700; }
+    .lab-route { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .lab-stop { position:relative; padding:34px 12px 0 0; }
+    .lab-stop::before { content:""; position:absolute; top:10px; left:0; right:0; height:4px; background:var(--lab-line); }
+    .lab-stop::after { content:""; position:absolute; top:1px; left:0; width:22px; height:22px; border-radius:50%; border:4px solid var(--lab-mut); background:var(--lab-card); }
+    .lab-stop.done::before { background:var(--lab-good); }
+    .lab-stop.done::after { background:var(--lab-good); border-color:var(--lab-good); }
+    .lab-stop.now::after { border-color:var(--lab-now); }
+    .lab-stop small { display:block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--lab-mut); }
+    .lab-stop.done small { color:var(--lab-good); }
+    .lab-stop.now small { color:var(--lab-now); }
+    .lab-stop b { display:block; font-size:17px; }
+    .lab-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; }
+    .lab-item { border:1px solid var(--lab-line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; font-size:16px; font-weight:700; }
+    .lab-pill { display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; border:1px solid var(--lab-line); color:var(--lab-mut); white-space:nowrap; }
+    .lab-pill.good { color:var(--lab-good); border-color:var(--lab-good); }
+    .lab-pill.now { color:var(--lab-now); border-color:var(--lab-now); }
+    .lab-row { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .lab-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; font-size:17px; font-weight:700; }
+    .lab-list li { display:flex; gap:10px; align-items:baseline; }
+    .lab-tick { color:var(--lab-good); flex:none; width:20px; }
+    .lab-todo { color:var(--lab-mut); flex:none; width:20px; }
+    .lab-bar { height:8px; border-radius:99px; background:var(--lab-line); overflow:hidden; flex:1; min-width:80px; }
+    .lab-bar i { display:block; height:100%; background:var(--lab-acc); }
+    .lab-panel { display:none; padding:16px 4px 4px; }
+    .lab-panel.open { display:block; }
+    .lab-wrap .accordion-btn { margin-top:10px; font-family:inherit; font-weight:700; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .lab-dots { letter-spacing:3px; color:var(--lab-acc); white-space:nowrap; }
+    .lab-nums { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; }
+    .lab-nums b { display:block; font-size:34px; line-height:1.1; }
+    .lab-btn { display:inline-block; background:#26C7BE; color:#1A1A1A !important; padding:10px 18px; text-decoration:none; border-radius:5px; font-weight:bold; font-size:16px; }
+    .lab-wrap a { color:var(--lab-acc); }
+    @media (max-width:760px) {
+      .lab-wrap h1 { font-size:32px; }
+      .lab-route { grid-template-columns:1fr; }
+      .lab-stop { padding:0 0 16px 36px; }
+      .lab-stop::before { top:0; bottom:0; left:9px; right:auto; width:4px; height:auto; }
+      .lab-stop::after { top:0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="cover-image"></div>
+<div class="cover-image-overlay"></div>
+
+<header>
+  <nav class="navbar" aria-label="Site">
+    <details class="nav-menu">
+      <summary aria-label="Open the page menu"><span class="nav-burger" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></summary>
+      <ul class="nav-panel">
+        <li><a href="index.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>Home</span></a></li>
+        <li><a href="Aboutme.html"><span class="nav-ico" aria-hidden="true">👤</span><span>About</span></a></li>
+        <li><a href="Workexperience.html"><span class="nav-ico" aria-hidden="true">💼</span><span>Experience</span></a></li>
+        <li><a href="Contactme.html"><span class="nav-ico" aria-hidden="true">📞</span><span>Contact</span></a></li>
+        <li><a href="Professional Documents.html"><span class="nav-ico" aria-hidden="true">📁</span><span>Professional Documents</span></a></li>
+        <li><a href="skills.html"><span class="nav-ico" aria-hidden="true">🛠️</span><span>Skills</span></a></li>
+        <li><a href="Projects.html"><span class="nav-ico" aria-hidden="true">🚀</span><span>Projects</span></a></li>
+        <li><a href="SystemBuilds.html"><span class="nav-ico" aria-hidden="true">🧩</span><span>System Builds</span> <span class="nav-new">NEW</span></a></li>
+        <li><a href="Courses.html"><span class="nav-ico" aria-hidden="true">🎓</span><span>Courses</span></a></li>
+        <li><a href="Certificates.html"><span class="nav-ico" aria-hidden="true">🏆</span><span>Certificates</span></a></li>
+        <li><a href="Gallery.html"><span class="nav-ico" aria-hidden="true">🖼️</span><span>Gallery</span></a></li>
+        <li><a href="ITLab.html"><span class="nav-ico" aria-hidden="true">🛡️</span><span>IT Lab</span></a></li>
+        <li><a href="Entertainment.html"><span class="nav-ico" aria-hidden="true">❤️</span><span>Entertainment</span></a></li>
+      </ul>
+    </details>
+    <a class="nav-brand" href="index.html">Rupert Burger</a>
+    <button class="mode-toggle-btn" onclick="toggleMode()" id="modeBtn">
+      🌙 Dark
+      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+    </button>
+  </nav>
+</header>
+
+<main class="lab-wrap" id="lab"></main>
+
+<footer class="site-foot">
+  <a href="Contactme.html">Contact</a>·<a href="Professional Documents.html">My CV</a>·<a href="privacy.html">Privacy</a>
+  <p>© Rupert Burger · rupertitcyberx.co.za</p>
+</footer>
+
+<!-- Floating buttons: LinkedIn, WhatsApp -->
+<a href="https://www.linkedin.com/in/rupert-burger-16281b212" class="linkedin-float" target="_blank" rel="noopener" title="My LinkedIn profile" aria-label="My LinkedIn profile (opens in a new tab)"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>LinkedIn</span></a>
+<a href="https://wa.me/27815173861" class="whatsapp-float" target="_blank" rel="noopener" title="Chat to me on WhatsApp" aria-label="Chat to me on WhatsApp (opens in a new tab)"><svg class="float-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-.9-.8.8a4 4 0 0 1-2.4-2.4l.8-.8-.9-1.9z"/></svg><span>WhatsApp</span></a>
+
+<script>
+/* The lab fills this in when the page is downloaded */
+var LAB = {"name":"Rupert Burger","updated":"01 Dec 2026","route":[{"name":"CompTIA A+","state":"done","label":"Certified","note":"Foundation"},{"name":"CompTIA Network+","state":"now","label":"In progress","note":"Networks"},{"name":"CompTIA Security+","state":"next","label":"Up next","note":"Security"},{"name":"SOC and blue-team skills","state":"next","label":"Up next","note":"Hands-on defence"},{"name":"Junior SOC analyst","state":"next","label":"Destination","note":"Security analyst role"}],"working":["Studying CompTIA Network+"],"tracks":[{"name":"CompTIA A+","why":"Hardware, operating systems and troubleshooting method. Every security job assumes this.","pct":100,"status":"Certified","groups":[{"name":"Core 1","items":[{"t":"Hardware, storage and RAM","done":true},{"t":"Mobile devices and printers","done":true},{"t":"Networking basics and ports","done":true},{"t":"Virtualisation and cloud basics","done":true}]},{"name":"Core 2","items":[{"t":"Windows, macOS and Linux basics","done":true},{"t":"Security basics and malware removal","done":true},{"t":"Software troubleshooting","done":true},{"t":"Operational procedures","done":true}]}]},{"name":"CompTIA Network+","why":"You cannot defend a network you cannot read. Packets, ports and subnets are the language of every alert.","pct":0,"status":"Current focus","groups":[{"name":"1.0 Networking concepts (23%)","items":[{"t":"1.1 Explain concepts related to the OSI reference model","done":false},{"t":"1.2 Compare and contrast networking appliances, applications and functions","done":false},{"t":"1.3 Summarize cloud concepts and connectivity options","done":false},{"t":"1.4 Explain common networking ports, protocols, services and traffic types","done":false},{"t":"1.5 Compare and contrast transmission media and transceivers","done":false},{"t":"1.6 Compare and contrast network topologies, architectures and types","done":false},{"t":"1.7 Given a scenario, use appropriate IPv4 network addressing","done":false},{"t":"1.8 Summarize evolving use cases for modern network environments","done":false}]},{"name":"2.0 Network implementation (20%)","items":[{"t":"2.1 Explain characteristics of routing technologies","done":false},{"t":"2.2 Given a scenario, configure switching technologies and features","done":false},{"t":"2.3 Given a scenario, select and configure wireless devices and technologies","done":false},{"t":"2.4 Explain important factors of physical installations","done":false}]},{"name":"3.0 Network operations (19%)","items":[{"t":"3.1 Explain the purpose of organizational processes and procedures","done":false},{"t":"3.2 Given a scenario, use network monitoring technologies","done":false},{"t":"3.3 Explain disaster recovery (DR) concepts","done":false},{"t":"3.4 Given a scenario, implement IPv4 and IPv6 network services","done":false},{"t":"3.5 Compare and contrast network access and management methods","done":false}]},{"name":"4.0 Network security (14%)","items":[{"t":"4.1 Explain the importance of basic network security concepts","done":false},{"t":"4.2 Summarize various types of attacks and their impact to the network","done":false},{"t":"4.3 Given a scenario, apply network security features, defense techniques and solutions","done":false}]},{"name":"5.0 Network troubleshooting (24%)","items":[{"t":"5.1 Explain the troubleshooting methodology","done":false},{"t":"5.2 Given a scenario, troubleshoot common cabling and physical interface issues","done":false},{"t":"5.3 Given a scenario, troubleshoot common issues with network services","done":false},{"t":"5.4 Given a scenario, troubleshoot common performance issues","done":false},{"t":"5.5 Given a scenario, use the appropriate tool or protocol to solve networking issues","done":false}]}]},{"name":"CompTIA Security+","why":"The baseline certificate employers ask for in security roles. It turns networking knowledge into defence.","pct":0,"status":"Planned","groups":[{"name":"1. General security concepts","items":[{"t":"CIA triad and control types","done":false},{"t":"Zero trust and AAA","done":false},{"t":"Cryptography: symmetric, asymmetric, hashing","done":false},{"t":"PKI and certificates","done":false},{"t":"Change management","done":false}]},{"name":"2. Threats, vulnerabilities and mitigations","items":[{"t":"Threat actors and motivations","done":false},{"t":"Social engineering","done":false},{"t":"Malware types and indicators","done":false},{"t":"Application attacks: SQLi, XSS, CSRF","done":false},{"t":"Password and network attacks","done":false},{"t":"Mitigation and hardening techniques","done":false}]},{"name":"3. Security architecture","items":[{"t":"Cloud and shared responsibility","done":false},{"t":"Segmentation and secure network design","done":false},{"t":"Data protection: encryption, tokenisation, masking","done":false},{"t":"Resilience and backups","done":false}]},{"name":"4. Security operations","items":[{"t":"Hardening baselines for hosts and devices","done":false},{"t":"Vulnerability management and CVSS","done":false},{"t":"Monitoring: SIEM, EDR, logs","done":false},{"t":"Identity and access management, MFA","done":false},{"t":"Incident response process","done":false},{"t":"Digital forensics and evidence","done":false},{"t":"Email security: SPF, DKIM, DMARC","done":false}]},{"name":"5. Security programme management","items":[{"t":"Policies, standards and procedures","done":false},{"t":"Risk management and calculations","done":false},{"t":"Third-party risk and agreements","done":false},{"t":"Compliance and privacy (POPIA, GDPR)","done":false},{"t":"Security awareness training","done":false}]}]},{"name":"SOC and blue-team skills","why":"What a junior analyst does all day: read logs, triage alerts, write up incidents. Certificates get interviews; this gets the job.","pct":0,"status":"Planned","groups":[{"name":"Detect","items":[{"t":"Read Windows event logs (4624, 4625, 4688, 4720)","done":false},{"t":"Read Linux auth and system logs","done":false},{"t":"Analyse a packet capture in Wireshark","done":false},{"t":"Run a SIEM (Wazuh) and build a detection rule","done":false}]},{"name":"Respond","items":[{"t":"Triage an alert: true or false positive","done":false},{"t":"Map an attack to MITRE ATT&CK","done":false},{"t":"Write an incident report someone else can follow","done":false},{"t":"Investigate a phishing email (headers, links, attachments)","done":false}]},{"name":"Prove it","items":[{"t":"Complete a guided SOC path (TryHackMe SOC Level 1 or similar)","done":false},{"t":"Publish three lab write-ups on your portfolio site","done":false}]}]},{"name":"Windows Server and Linux","why":"Most attacks target Active Directory and Linux servers. Build them yourself and you know what normal looks like.","pct":0,"status":"Planned","groups":[{"name":"Windows Server and Active Directory","items":[{"t":"Install Windows Server and promote a domain controller","done":false},{"t":"Users, groups and organisational units","done":false},{"t":"Group Policy: password and lockout policy","done":false},{"t":"DNS and DHCP roles","done":false},{"t":"File shares with NTFS and share permissions","done":false},{"t":"PowerShell basics for admin tasks","done":false}]},{"name":"Linux","items":[{"t":"Command line and file system navigation","done":false},{"t":"Users, groups, permissions and sudo","done":false},{"t":"Services with systemd and logs with journalctl","done":false},{"t":"SSH keys and firewall (ufw)","done":false},{"t":"Package management and updates","done":false},{"t":"Bash scripting basics","done":false}]}]},{"name":"Web development","why":"You already build real systems. Knowing how web apps work is how you learn to break and fix them, which is application security.","pct":0,"status":"Planned","groups":[{"name":"Front end","items":[{"t":"HTML structure and semantic elements","done":false},{"t":"CSS layout: flexbox and grid","done":false},{"t":"JavaScript fundamentals written from scratch","done":false},{"t":"DOM, events and fetch","done":false}]},{"name":"Back end","items":[{"t":"Node.js and Express routing and middleware","done":false},{"t":"REST APIs and HTTP status codes","done":false},{"t":"MySQL: schema design, joins, indexes","done":false},{"t":"Git and GitHub workflow","done":false}]},{"name":"Secure coding","items":[{"t":"Authentication, sessions and password hashing","done":false},{"t":"Role-based access control","done":false},{"t":"OWASP Top 10: injection, XSS, broken access control","done":false},{"t":"Input validation, secrets and security headers","done":false}]}]},{"name":"Python for automation","why":"The scripting language of security work: parsing logs, calling APIs, automating the boring checks.","pct":0,"status":"Planned","groups":[{"name":"Basics","items":[{"t":"Variables, loops, functions","done":false},{"t":"Files, CSV and JSON","done":false},{"t":"Modules, pip and virtual environments","done":false}]},{"name":"Security scripting","items":[{"t":"Regular expressions for log parsing","done":false},{"t":"Sockets: write a simple port scanner","done":false},{"t":"Requests: call an API (VirusTotal, AbuseIPDB)","done":false},{"t":"Automate a report from log data","done":false},{"t":"Hashing files to check integrity","done":false}]}]}],"labs":[],"skills":[],"intro":"My private IT lab tracks everything I study and build on the way to a career in cybersecurity. This page is the public side of it: my roadmap, what I am working on now, my hands-on labs and my projects.","certs":[{"name":"Full-stack web development bootcamp","status":"In progress","date":""}],"exams":[{"name":"CompTIA A+","code":"220-1101 / 220-1102","status":"Certified","pct":100,"when":"Valid until 25 Sept 2028","verify":"https://www.credly.com/badges/eec1811d-aead-40c8-ac9a-84b65812ff4f/public_url","domains":[]},{"name":"CompTIA Network+","code":"N10-009","status":"Studying","pct":0,"when":"","verify":"","domains":[{"name":"Networking concepts","pct":0},{"name":"Network implementation","pct":0},{"name":"Network operations","pct":0},{"name":"Network security","pct":0},{"name":"Network troubleshooting","pct":0}]},{"name":"CompTIA Security+","code":"SY0-801 (V8)","status":"Planned","pct":0,"when":"","verify":"","domains":[]}],"projects":[{"name":"Portfolio and CV website","status":"Live","stack":"HTML, CSS, JavaScript, GitHub Pages","summary":"Personal portfolio and CV site that shows my IT work and projects.","security":"A public site I own and maintain. Next step: publish lab write-ups here and review its security headers.","link":"rupertitcyberx.co.za"},{"name":"Fleet management web system","status":"Live","stack":"Node.js, Express, MySQL","summary":"Internal fleet management system built as the sole developer: vehicles and drivers register, weekly report generation, service tracking, cost overview and booking reminders, served over the local network.","security":"Role-based access for admin, fleet, management and HOD roles, plus a change audit log that records who changed what. Access control and audit logging are core security controls.","link":""},{"name":"Portfolio visitor analytics dashboard","status":"Live","stack":"Google Apps Script, Google Sheets","summary":"Private dashboard that tracks visitors to the portfolio site.","security":"Collecting and reading traffic data is the starting point of monitoring.","link":""},{"name":"Personal IT system","status":"Planned","stack":"","summary":"All-in-one personal IT system: helpdesk, IP address management, cyber security data analysis, login and step-by-step documents.","security":"IP address management and security data analysis connect directly to Network+ and SOC work.","link":""},{"name":"Rupert IT Lab","status":"Live","stack":"HTML, CSS, JavaScript","summary":"This lab: roadmap, practice tests, drills, labs, job log and notes on the route to cybersecurity.","security":"Tracks the evidence for every skill on the route to a security analyst role.","link":""}],"platforms":[{"name":"Professor Messer Network+ (N10-009) video course","use":"Network+ study","link":"https://www.youtube.com/playlist?list=PLG49S3nxzAnl_tQe3kvnmeMid0mjF8Le8"},{"name":"Jason Dion Network+ (N10-009) course and practice exams on Udemy","use":"Network+ study and exam practice","link":""},{"name":"TryHackMe","use":"Hands-on security rooms","link":"https://tryhackme.com/p/burgerrupert"},{"name":"Hack The Box","use":"Hands-on security practice","link":""},{"name":"Active Directory and Windows Server courses on Udemy","use":"Windows Server and Active Directory labs","link":""},{"name":"The Complete Full-Stack Web Development Bootcamp on Udemy","use":"Web development","link":""},{"name":"Rupert IT Lab","use":"Roadmap, practice tests, drills and lab tracking","link":""}],"activity":[{"n":0,"label":"Study hours logged"},{"n":0,"label":"Study sessions"},{"n":0,"label":"Practice tests taken"},{"n":0,"label":"Practice questions answered"},{"n":0,"label":"Labs completed"},{"n":0,"label":"IT jobs solved and logged"}]};
+
+(function () {
+  var el = document.getElementById("lab");
+  function safe(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function link(u) { if (!u) return ""; var h = /^https?:\/\//.test(u) ? u : "https://" + u; return '<a href="' + safe(h) + '" target="_blank" rel="noopener">' + safe(u.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?]/)[0]) + "</a>"; }
+  function card(title, body) { return body ? '<section class="lab-card"><h2>' + title + "</h2>" + body + "</section>" : ""; }
+  function pill(text) { var c = /Earned|Live|Complete|Certified/.test(text) ? " good" : /progress|Current|Studying|booked/i.test(text) ? " now" : ""; return '<span class="lab-pill' + c + '">' + safe(text) + "</span>"; }
+
+  if (!LAB) { el.innerHTML = '<section class="lab-card"><h2>IT Lab</h2><p class="lab-lead">This page is being updated. Please check back soon.</p></section>'; return; }
+
+  var html = '<section class="lab-card"><p class="lab-mut">IT LEARNING LAB · UPDATED ' + safe(LAB.updated) + "</p><h1>" + safe(LAB.name) + " — IT Lab</h1>" +
+    '<p class="lab-lead">' + safe(LAB.intro) + "</p></section>";
+
+  html += '<section class="lab-card"><h2>My route into cybersecurity</h2><div class="lab-route">' + LAB.route.map(function (s) {
+    return '<div class="lab-stop ' + s.state + '"><small>' + safe(s.label) + "</small><b>" + safe(s.name) + '</b><span class="lab-mut">' + safe(s.note) + "</span></div>";
+  }).join("") + "</div></section>";
+
+  var ex = (LAB.exams || []).map(function (e) {
+    return '<div class="lab-item"><div class="lab-row"><h3>' + safe(e.name) + "</h3>" + pill(e.status) + '</div><span class="lab-mut">' + safe(e.code) + (e.when ? " · " + safe(e.when) : "") + "</span>" +
+      (e.pct > 0 ? '<div class="lab-row"><div class="lab-bar"><i style="width:' + e.pct + '%"></i></div><span class="lab-mut">' + e.pct + "%</span></div>" : '<span class="lab-mut">' + (e.status === "Planned" ? "Next on my route" : "Just started on the official objectives") + "</span>") +
+      (e.domains && e.domains.length && e.pct > 0 ? '<ul class="lab-list" style="font-size:14px;gap:4px">' + e.domains.map(function (d) { return '<li class="lab-row" style="display:flex"><span>' + safe(d.name) + '</span><span class="lab-mut">' + d.pct + "%</span></li>"; }).join("") + "</ul>" : "") +
+      (e.verify ? '<span><a href="' + safe(e.verify) + '" target="_blank" rel="noopener">Verify certificate ↗</a></span>' : "") + "</div>";
+  }).join("");
+  html += card("Certification progress", ex ? '<p class="lab-mut" style="margin-bottom:14px">Progress is the share of official CompTIA exam objectives I have worked through.</p><div class="lab-grid">' + ex + "</div>" : "");
+
+  var now = LAB.working.map(function (w) { return '<li><span class="lab-tick">▸</span><span>' + safe(w) + "</span></li>"; }).join("");
+  html += card("What I am working on now", now ? '<ul class="lab-list">' + now + "</ul>" : "");
+
+  html += card(LAB.exams ? "Courses and other certificates" : "Certifications and courses", LAB.certs.length ? '<ul class="lab-list">' + LAB.certs.map(function (c) {
+    return '<li class="lab-row" style="display:flex"><span>' + safe(c.name) + (c.date ? ' <span class="lab-mut">· ' + safe(c.date) + "</span>" : "") + "</span>" + pill(c.status) + "</li>";
+  }).join("") + "</ul>" : "");
+
+  html += '<section class="lab-card"><h2>Roadmap</h2><p class="lab-mut">Every topic on my path. Ticked topics are ones I have worked through. Click a track to open it.</p>' + LAB.tracks.map(function (t) {
+    var started = t.groups.some(function (g) { return g.items.some(function (i) { return i.done; }); });
+    return '<button class="accordion-btn" type="button"><span>' + safe(t.name) + '</span><span class="lab-mut">' + safe(t.status) + '</span></button><div class="lab-panel">' +
+      '<p class="lab-mut" style="margin-bottom:12px">' + safe(t.why) + "</p>" + (t.pct > 0 && t.pct < 100 ? '<div class="lab-row" style="margin-bottom:14px"><div class="lab-bar"><i style="width:' + t.pct + '%"></i></div><span class="lab-mut">' + t.pct + "%</span></div>" : "") +
+      (started ? "" : '<p class="lab-mut" style="margin-bottom:12px">Study plan: the topics I will work through on this track.</p>') +
+      '<div class="lab-grid">' + t.groups.map(function (g) {
+        return '<div class="lab-item"><h3>' + safe(g.name) + '</h3><ul class="lab-list" style="font-size:15px">' + g.items.map(function (i) {
+          return "<li>" + (i.done ? '<span class="lab-tick">✔</span>' : started ? '<span class="lab-todo">○</span>' : '<span class="lab-todo">▸</span>') + "<span>" + safe(i.t) + "</span></li>";
+        }).join("") + "</ul></div>";
+      }).join("") + "</div></div>";
+  }).join("") + "</section>";
+
+  html += card("Hands-on labs", LAB.labs.length ? '<div class="lab-grid">' + LAB.labs.map(function (l) {
+    return '<div class="lab-item"><div class="lab-row"><h3>' + safe(l.title) + "</h3>" + pill(l.status) + '</div><span class="lab-mut">' + safe(l.track) + "</span><span>" + safe(l.why) + "</span>" + (l.evidence ? '<span class="lab-mut">Evidence: ' + (/^(https?:\/\/|www\.)/.test(l.evidence) ? link(l.evidence) : safe(l.evidence)) + "</span>" : "") + "</div>";
+  }).join("") + "</div>" : "");
+
+  html += card("Projects", LAB.projects.length ? '<div class="lab-grid">' + LAB.projects.map(function (p) {
+    return '<div class="lab-item"><div class="lab-row"><h3>' + safe(p.name) + "</h3>" + pill(p.status) + "</div>" + (p.stack ? '<span class="lab-mut">' + safe(p.stack) + "</span>" : "") + "<span>" + safe(p.summary) + "</span>" +
+      (p.security ? '<span class="lab-mut">Security angle: ' + safe(p.security) + "</span>" : "") + (p.link ? "<span>" + link(p.link) + "</span>" : "") + "</div>";
+  }).join("") + "</div>" : "");
+
+  html += card("Strongest skills", LAB.skills.length ? '<div class="lab-grid">' + LAB.skills.map(function (g) {
+    return '<div class="lab-item"><h3>' + safe(g.group) + '</h3><ul class="lab-list" style="font-size:16px">' + g.items.map(function (s) {
+      return '<li class="lab-row" style="display:flex"><span>' + safe(s.name) + '</span><span class="lab-dots" title="Level ' + s.level + ' of 5">' + "●●●●●".slice(0, s.level) + "</span></li>";
+    }).join("") + "</ul></div>";
+  }).join("") + "</div>" : "");
+
+  html += card("Where I train", LAB.platforms.length ? '<ul class="lab-list">' + LAB.platforms.map(function (p) {
+    return '<li><span class="lab-tick">▸</span><span>' + safe(p.name) + (p.use ? ' <span class="lab-mut">· ' + safe(p.use) + "</span>" : "") + (p.link ? " · " + link(p.link) : "") + "</span></li>";
+  }).join("") + "</ul>" : "");
+
+  var nums = LAB.activity.filter(function (a) { return a.n; }).map(function (a) { return "<div><b>" + safe(a.n) + '</b><span class="lab-mut">' + safe(a.label) + "</span></div>"; }).join("");
+  html += card("Activity in the lab", nums ? '<div class="lab-nums">' + nums + "</div>" : "");
+
+  html += '<section class="lab-card"><h2>More about me</h2><div class="lab-row" style="justify-content:flex-start">' +
+    '<a class="lab-btn" href="index.html">🏠 Home</a><a class="lab-btn" href="Professional Documents.html">📄 My CV</a><a class="lab-btn" href="Certificates.html">🏆 Certificates</a><a class="lab-btn" href="Projects.html">🚀 Projects</a><a class="lab-btn" href="Contactme.html">📞 Contact</a></div></section>';
+
+  el.innerHTML = html;
+
+  var btns = el.querySelectorAll(".accordion-btn");
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function () { this.nextElementSibling.classList.toggle("open"); });
+})();
+
+// Dark / Light mode toggle — remembers choice across pages
+function toggleMode() {
+  const isLight = document.body.classList.toggle('light-mode');
+  localStorage.setItem('siteMode', isLight ? 'light' : 'dark');
+  const btn = document.getElementById('modeBtn');
+  btn.innerHTML = isLight
+    ? '☀️ Light <div class="toggle-track"><div class="toggle-thumb"></div></div>'
+    : '🌙 Dark <div class="toggle-track"><div class="toggle-thumb"></div></div>';
+}
+
+(function() {
+  if (localStorage.getItem('siteMode') === 'light') {
+    document.body.classList.add('light-mode');
+    const btn = document.getElementById('modeBtn');
+    if (btn) btn.innerHTML = '☀️ Light <div class="toggle-track"><div class="toggle-thumb"></div></div>';
+  }
+})();
+</script>
+
+<!-- visit logging -->
+<script src="visit-log.js" defer></script>
+
+<script src="menu.js" defer></script>
+<script src="quick.js" defer></script>
+</body>
+</html>
